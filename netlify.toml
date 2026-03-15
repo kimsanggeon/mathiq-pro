@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# /api/* 경로를 Netlify Functions로 라우팅
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA 라우팅 (React 앱)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
